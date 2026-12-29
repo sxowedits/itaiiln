@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quillby</title>
+<meta name="claude:search" content="Website for Quillby, a small ice cream shop. Pick a flavor and the whole page turns like a giant wheel to the next gelato cone, with its own color, name and fruit. Add pints and choose a pickup time in the order form below.">
+<meta name="theme-color" content="#B3123C">
+<link rel="preload" href="fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-text="cream">
+<main>
+  <section class="stage" id="stage" aria-label="Flavors">
+    <div class="wheel" id="wheel" aria-hidden="true"></div>
+
+    <header class="top">
+      <h1 class="brand">Quillby</h1>
+      <a class="btn" href="#order">Order pints <span class="count" id="count">0</span></a>
+    </header>
+
+    <div class="bar">
+      <div class="picker" id="picker" role="group" aria-label="Flavors"></div>
+      <div class="buy" id="buy">
+        <p class="price">$5.50 a cone</p>
+        <button class="btn" id="add" type="button">Add a pint, $12</button>
+      </div>
+    </div>
+    <p class="sr" id="live" role="status"></p>
+  </section>
+
+  <section class="order" id="order" aria-labelledby="order-title">
+    <div class="shop">
+      <h2 id="order-title">Pints for pickup</h2>
+      <p>Juniper Street, Northside. Open every day from noon to 10 pm.</p>
+    </div>
+    <form id="form">
+      <p class="empty" id="empty">No pints yet</p>
+      <ul class="list" id="list"></ul>
+      <p class="total"><span>Total</span> <strong id="total">$0</strong></p>
+      <label class="time" for="time">Pickup time
+        <select id="time" name="time"></select>
+      </label>
+      <button class="btn" id="send" type="submit">Order pints</button>
+      <p class="status" id="status" role="status"></p>
+    </form>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
