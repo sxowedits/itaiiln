@@ -44,7 +44,22 @@ $('prev').onclick = () => show(at - 1);
 $('next').onclick = () => show(at + 1);
 $('view').onkeydown = e => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); };
 
-/* Opening spiral: tiles drift from the outer edge to the centre, forever. Scrolling pushes them along. */
+/* Cover: scrolling name, phone menu, and the header that appears once you pass it */
+const root = document.documentElement;
+const co = new IntersectionObserver(([e]) => { root.classList.toggle('oncover', e.isIntersecting); $('cover').classList.toggle('held', paused || !e.isIntersecting); }, { rootMargin: '-80px 0px 0px' });
+let paused = false;
+co.observe($('cover'));
+$('still').onclick = () => { paused = !paused; $('cover').classList.toggle('held', paused); $('still').textContent = paused ? 'Play' : 'Pause'; };
+function menu(on) {
+  root.classList.toggle('menu', on); $('panel').inert = !on; $('burger').setAttribute('aria-expanded', on);
+  if (on) $('shut').focus(); else $('burger').focus({ preventScroll: true });
+}
+$('burger').onclick = () => menu(true);
+$('shut').onclick = $('shade').onclick = () => menu(false);
+for (const a of $('panel').querySelectorAll('a')) a.addEventListener('click', () => menu(false));
+addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu')) menu(false); });
+
+/* Spiral: tiles drift from the outer edge to the centre, forever. Scrolling pushes them along. */
 const hero = $('hero'), TURNS = 3, END = .05;
 const tiles = PROJECTS.filter(p => p.spiral !== false).map(p => {
   const el = document.createElement('button');
