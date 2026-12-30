@@ -257,12 +257,14 @@ initGL();
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();glo=null;});
 cv.addEventListener('webglcontextrestored',initGL);
 let last='';
-function draw(clip,t){
+function draw(clip,t,still){
   if(!glo)return;
   const f=clamp(t*FPS,0,clip.n-1), i=Math.floor(f), j=Math.min(i+1,clip.n-1);
   clip.want(i);
   const a=clip.pick(i); if(a<0)return;
-  let b=clip.pick(j), m=f-i; if(b<0||a!==i||b!==j){b=a;m=0;}
+  let b=clip.pick(j), m=f-i;
+  // cross-fade only briefly while moving, and rest on a whole frame, so fast motion never ghosts
+  m=still?Math.round(m):ramp(m,.3,.7); if(b<0||a!==i||b!==j){b=a;m=0;}
   const ka=clip.p+a, kb=clip.p+b, sig=ka+kb+m.toFixed(3)+cv.width;
   if(sig===last)return; last=sig;
   const T=glo.tex;
@@ -352,8 +354,9 @@ function tick(now){
   if(reduced) t=clip===A?(sView<.98?0:sView<2?2.6:6.12):(p>.9?4.2:0);
   const key=sView+'|'+vw+'|'+vh+'|'+pt+reduced;
   if(key!==uiKey){uiKey=key;ui(sView,p);dirty=true;}
+  const still=sView===s; if(still!==tick.still){tick.still=still;dirty=true;}
   place(sView,clip,t,now);
-  if(dirty){dirty=false;draw(clip,t);}
+  if(dirty){dirty=false;draw(clip,t,still);}
   // have the slicing clip warm before the pin starts
   if(clip===A&&sView>2.2) for(let i=0;i<4;i++) B.decode(i);
   requestAnimationFrame(tick);
