@@ -1,25 +1,26 @@
 // Edit this file to change the site's content.
-// Where the Contact button goes. Swap in "mailto:you@example.com" when ready.
-const CONTACT = 'https://www.arpenproductions.com/';
-
 // Order here is the order on the page. Images live in work/<file>.jpg
 const PROJECTS = [
-  { file: 'cupnoodles', client: 'Cup Noodles', title: 'I’m just warmin’ up', type: 'Food and drink' },
-  { file: 'checkout', client: 'Cisco Systems', title: 'Proceed to checkout', type: 'Business and tech' },
-  { file: 'denim', client: 'Denim', title: 'Fashion portrait', type: 'Lifestyle' },
-  { file: 'slap', client: 'Motorola', title: 'Slap Mother Nature in the face', type: 'Business and tech' },
-  { file: 'deans', client: 'Dean’s', title: 'Real dippers', type: 'Food and drink' },
-  { file: 'beach', client: 'Delta and American Express', title: 'Beach', type: 'Lifestyle' },
-  { file: 'gap', client: 'Gap Factory', title: '#ExclusivelyStyled', type: 'Lifestyle' },
-  { file: 'letsbrew', client: 'Keurig', title: 'Let’s get brewing', type: 'Food and drink' },
-  { file: 'att', client: 'AT&T', title: 'You compromised on the living room', type: 'Business and tech' },
+  { file: 'cupnoodles', client: 'Cup Noodles', title: 'I’m just warmin’ up', type: 'Food and drink', photo: 'Dana Hursey' },
+  { file: 'checkout', client: 'Cisco Systems', title: 'Proceed to checkout', type: 'Business and tech', photo: 'David Harriman' },
+  { file: 'denim', moving: true, client: 'Hudson Jeans', title: 'Spring collection', type: 'Lifestyle', photo: 'Lauren Loncar' },
+  { file: 'slap', client: 'Motorola', title: 'Slap Mother Nature in the face', type: 'Business and tech', photo: 'Ari Magg' },
+  { file: 'deans', client: 'Dean’s', title: 'Real dippers', type: 'Food and drink', photo: 'Dana Hursey' },
+  { file: 'beach', client: 'Delta and American Express', title: 'Gold card on the beach', type: 'Lifestyle', photo: 'Kevin Steele' },
+  { file: 'gap', client: 'Gap Factory', title: '#ExclusivelyStyled', type: 'Lifestyle', photo: 'Robert Ascroft' },
+  { file: 'letsbrew', client: 'Keurig', title: 'Let’s get brewing', type: 'Food and drink', photo: 'Jim Purdum' },
+  { file: 'att', client: 'AT&T', title: 'You compromised on the living room', type: 'Business and tech', photo: 'David Harriman' },
   { file: 'cisco', client: 'Cisco', title: 'When roads talk to lights', type: 'Business and tech' },
-  { file: 'embassy', client: 'Embassy Suites', title: 'She’s a picky eater', type: 'Lifestyle' },
+  { file: 'embassy', client: 'Embassy Suites', title: 'She’s a picky eater', type: 'Lifestyle', photo: 'JJ Sulin' },
   { file: 'rosatello', client: 'Rosatello', title: 'Always a sweet escape', type: 'Food and drink' },
-  { file: 'dory', client: 'Pirate’s Booty', title: 'Arrr you ready to find adventure?', type: 'Food and drink' },
+  { file: 'dory', client: 'Pirate’s Booty', title: 'Arrr you ready to find adventure?', type: 'Food and drink', photo: 'Lucy Schaeffer' },
   { file: 'rail', client: 'LaSalle Bank', title: 'You can almost hear the money rusting', type: 'Business and tech' },
-  { file: 'horchata', client: 'The Coffee Bean & Tea Leaf', title: 'Wake up your horchata', type: 'Food and drink' },
-  { file: 'thinkthin', client: 'thinkThin', title: 'thinkThin presents', type: 'Food and drink' },
-  { file: 'keurig', client: 'Keurig', title: 'One-hand wonder', type: 'Food and drink' },
-  { file: 'playroom', client: 'Playroom', title: 'They just can’t hurt this thing', type: 'Lifestyle' }
+  { file: 'horchata', moving: true, client: 'The Coffee Bean & Tea Leaf', title: 'Wake up your horchata', type: 'Food and drink', photo: 'Dana Hursey' },
+  { file: 'thinkthin', moving: true, client: 'thinkThin', title: 'thinkThin presents', type: 'Food and drink' },
+  { file: 'keurig', client: 'Keurig', title: 'One-hand wonder', type: 'Food and drink', photo: 'Danny Zapalac' },
+  { file: 'playroom', client: 'Lovesac', title: 'They just can’t hurt this thing', type: 'Lifestyle', photo: 'Karen Kuehn' }
 ];
+
+const CLIENTS = ["Abbott", "Abbvie", "Allergen", "American Express", "Amgen", "Asics", "AstraZeneca", "AT&T", "B&G Foods", "Bare Escentuals", "Bayer", "Biogen", "Bon Apetit", "Bristol-Myers Squibb", "Bugaboo", "Buxom", "Charmilla", "Cisco", "Coffee Bean & Tea Leaf", "Coca-Cola", "Dave & Busters", "Delta", "Education First", "Eli Lilly", "Embassy Suites", "Expedia", "Four Seasons", "GAP", "Genentech", "GlaxoSmithKline", "Google", "Honda", "HP", "Hudson Jeans", "Ikea", "Johnson & Johnson", "Kellogg's", "Keurig", "Kimberly-Clark", "Kraft", "LA Times", "Land's End", "Levi's", "Marriott", "Mastercard", "Merck", "MetLife", "MGM Grand", "Miller", "Mutual of Omaha", "Nestle", "Neiman Marcus", "Nike", "Nissin Foods", "Norwegian Cruise Line", "Novartis", "Novo Nordisk", "Ouidad", "Palm Springs Tourism", "Pfizer", "Procter & Gamble", "Purina", "Revlon", "Roche", "Sando", "Sanofi", "Samsung", "Schwinn", "Shire", "Silver Jeans Co", "Sonic Health", "Sony", "Stella and Dot", "Stryker", "SubZero", "Sun Pharmaceutical", "Target", "Toyota", "Tyson Foods", "UnitedHealthcare", "United States Tennis Association", "Ventura Foods", "Vi Properties", "Visa", "Walmart", "Wrangler", "Yahoo!"];
+const AGENCIES = ["22 Squared", "72andsunny", "AgencyRx", "Arc Worldwide", "BBDO", "Biolumia", "Berlin Cameron", "Conde Nast", "Creative-I", "Crispin Porter & Bogusky", "DDB", "DEEP", "Deutsch", "Digitas", "Disney", "FCB", "Goodby Silverstein & Partners", "Green Mountain Coffee Group", "Grey", "GSW", "Hill Holliday", "Havas", "High Wide & Handsome", "Intercommunications", "Ignited LA", "Integer", "Kaplan Thaler Group", "Juice Pharma", "JWT", "Kirshenbaum Bond Senecal & Partners", "Link 9", "Leo Burnett", "Ogilvy", "McCann", "McGarry Bowen", "Omnicom", "Patient Marketing Group", "Pitch", "Publicis", "Rapp", "Saatchi & Saatchi", "Saatchi Healthcare", "Snow Companies", "TBWA", "The Marketing Store", "The Martin Agency", "The Richards Group", "Twoxfour", "Wieden & Kennedy", "Wunderman", "Y&R"];
+const PHOTOGRAPHERS = ["Abbey Drucker", "Allen Birnbach", "Alex Telfer", "Anders Overgaard", "Andreas Franke", "Andrew Heatherington", "Anna Palma", "Ari Magg", "Ben Rosenzweig", "Bill Cahill", "Blaise Hayward", "Bob Stevens", "Brandon Jernigan", "Catalina Kulczar", "Chad Ress", "Christoph Morlinghaus", "Clayton Hauck", "Chloe Mallett", "Cynthia Perez", "Dana Hursey", "Daniel Goldwasser", "Danny Zapalac", "David Harriman", "David LaChapelle", "David Tsay", "David Sykes", "Denis Rouvre", "Dennis Welsh", "Doug Menuez", "Embry Rucker", "Eric Piasecki", "Erica McConnell", "Erica Shires", "Flynn Larsen", "Franco Vogt", "Gail Albert Halaban", "Georgia Kokolis", "Heidi Gutman", "Hugh Hartshorne", "Hugh Stewart", "Jim Hughes", "Jim Purdum", "James Chiang", "James Merrell", "Joe Schmelzer", "JJ Sulin", "Joe Keller", "Jorge Salas", "Karen Kuehn", "Kevin Steele", "Lauren Loncar", "Laurie Frankel", "Lucy Schaeffer", "Marcus Nillson", "Mary McCartney", "Matt Beard", "Matthew Welch", "Michael Clark", "Mikkel Vang", "Montalbetti & Campbell", "Nigel Parry", "Maura McEvoy", "Paul Barbera", "Paul Costello", "Poby", "Rennie Solis", "Robert Ascroft", "Steve Erle", "Sue Parkhill", "Robert Adamo", "Robert Whitman", "Thayer Allyson Gowdy", "Thirza Schaap", "Walter Smith", "Warwick Saint", "Williams & Hirakawa"];

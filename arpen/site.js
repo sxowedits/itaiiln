@@ -4,7 +4,9 @@ const src = p => `work/${p.file}.jpg`;
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 $('yr').textContent = new Date().getFullYear();
-$('mail').href = CONTACT;
+$('clients').textContent = CLIENTS.join(', ');
+$('agencies').textContent = AGENCIES.join(', ');
+$('photographers').textContent = PHOTOGRAPHERS.join(', ');
 
 /* Gallery and filters */
 let shown = PROJECTS;
@@ -20,7 +22,7 @@ function filter(t) {
   for (const b of $('filters').children) b.setAttribute('aria-pressed', b.textContent === t);
   $('grid').replaceChildren(...shown.map(p => {
     const b = document.createElement('button'), i = new Image(), c = document.createElement('strong'), s = document.createElement('span');
-    b.type = 'button'; i.src = src(p); i.alt = '';
+    b.type = 'button'; i.src = src(p); i.alt = ''; i.loading = 'lazy';
     c.textContent = p.client; s.textContent = p.title;
     b.append(i, c, s); b.onclick = () => open(p, shown);
     return b;
@@ -33,8 +35,8 @@ let list = PROJECTS, at = 0;
 function show(n) {
   at = (n + list.length) % list.length;
   const p = list[at];
-  $('vi').src = src(p); $('vi').alt = `${p.client}: ${p.title}`;
-  $('vt').textContent = p.client; $('vs').textContent = p.title;
+  $('vi').src = p.moving && !calm ? `work/${p.file}.gif` : src(p); $('vi').alt = `${p.client}: ${p.title}`;
+  $('vt').textContent = p.client; $('vs').textContent = p.title + (p.photo ? `. Photographer: ${p.photo}` : '');
 }
 function open(p, from) { list = from; show(from.indexOf(p)); $('view').showModal(); }
 $('close').onclick = () => $('view').close();

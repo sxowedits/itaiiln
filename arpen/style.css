@@ -17,7 +17,7 @@ header{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:spac
 header a{pointer-events:auto}
 header img{width:104px;height:auto}
 nav{display:flex;align-items:center;gap:24px;font-weight:600}
-nav a:first-child{line-height:44px}
+nav a:not(.btn){line-height:44px}
 
 .hero{height:100vh;height:100svh;min-height:540px;max-height:1100px;display:flex;flex-direction:column;padding-top:96px;overflow:hidden}
 h1{padding:0 max(4vw,16px);font-size:clamp(38px,8.3vw,132px);text-align:center}
@@ -44,9 +44,20 @@ h2{font-size:clamp(36px,6vw,88px)}
 #grid strong,#grid span{display:block}
 #grid span{color:var(--soft);font-size:15px}
 
+#about{background:#fff;color:#000}
+#about h2{max-width:12ch}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px 5vw;margin:40px 0 64px;font-size:clamp(17px,1.5vw,21px)}
+h3,summary{margin:0 0 12px;font-size:20px;font-weight:700}
+.names{font-size:clamp(18px,2.1vw,30px);line-height:1.4;font-weight:500;text-wrap:pretty}
+details{border-top:1px solid #0003;margin-top:28px}
+summary{margin:0;padding:16px 0;cursor:pointer}
+details .names{padding-bottom:12px;font-size:18px}
+#about :focus-visible{outline-color:#000}
+.line{display:block;font-size:clamp(20px,2.6vw,36px);font-weight:700;line-height:1.5}
+#contact p{margin-top:16px}
+.social{display:flex;gap:24px;font-weight:600}.social a{line-height:44px}
 #contact{background:var(--red);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:32px}
 #contact h2{max-width:11ch}
-.big{background:#000;min-height:64px;padding:0 34px;font-size:20px}
 footer.band{display:flex;justify-content:space-between;gap:20px;padding-block:28px;color:var(--soft)}
 
 dialog{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:12px max(4vw,16px);background:#000;color:#fff}
@@ -58,6 +69,7 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px}
 
 @media(max-width:1000px){#grid{columns:3}}
 @media(max-width:680px){
+  .cols{grid-template-columns:1fr;margin:28px 0 44px}nav{gap:16px}
   #grid{columns:2;column-gap:12px}#grid button{padding-bottom:22px}
   header img{width:84px}
   .foot{grid-template-columns:1fr auto;gap:4px 16px}.foot p:first-child{grid-column:1/-1;order:3}#now{text-align:left}
