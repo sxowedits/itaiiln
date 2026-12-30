@@ -44,127 +44,65 @@ $('prev').onclick = () => show(at - 1);
 $('next').onclick = () => show(at + 1);
 $('view').onkeydown = e => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); };
 
-/* Curved ribbon */
-const box = $('ribbon');
-function flat() {
-  box.classList.add('flat'); $('pause').hidden = true;
-  box.replaceChildren(...PROJECTS.map(p => Object.assign(new Image(), { src: src(p), alt: p.client, onclick: () => open(p, PROJECTS) })));
-}
-// Blob URLs keep the pictures usable by WebGL inside sandboxed previews.
-async function picture(p) {
-  const i = new Image();
-  try { i.src = URL.createObjectURL(await (await fetch(src(p))).blob()); } catch { i.src = src(p); }
-  await i.decode();
-  return i;
-}
-async function ribbon() {
-  const gl = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  const pics = await Promise.all(PROJECTS.map(picture));
-  gl.setPixelRatio(Math.min(devicePixelRatio, 2));
-  box.append(gl.domElement);
-  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(58, 1, .1, 60), band = new THREE.Group();
-  scene.add(band);
+/* Opening spiral: tiles drift from the outer edge to the centre, forever. Scrolling pushes them along. */
+const hero = $('hero'), TURNS = 3, END = .05;
+const tiles = PROJECTS.filter(p => p.spiral !== false).map(p => {
+  const el = document.createElement('button');
+  el.className = 'tile'; el.type = 'button'; el.tabIndex = -1;
+  el.style.backgroundImage = `url(tiles/${p.file}.jpg)`;
+  el.onclick = () => open(p, PROJECTS);
+  el.onpointerenter = e => { if (e.pointerType === 'mouse') { over = el; $('label').textContent = p.client; } };
+  el.onpointerleave = () => { if (over === el) { over = null; $('label').textContent = tag; } };
+  $('orbit').append(el);
+  return el;
+});
+const tag = $('label').textContent;
+let over = null, playing = !calm, seen = true, base = 0, push = 0, intro = calm ? 9e9 : 0, last = 0;
+let cx, cy, R, size;
 
-  const SEG = 28, GAP = .07, R = 2.5;
-  let total = 0;
-  const cards = pics.map((img, n) => {
-    const w = img.naturalWidth / img.naturalHeight, tex = new THREE.Texture(img);
-    tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
-    tex.anisotropy = gl.capabilities.getMaxAnisotropy(); tex.needsUpdate = true;
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, 1, SEG, 1),
-      new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide, vertexColors: true }));
-    m.geometry.setAttribute('color', new THREE.BufferAttribute(new Float32Array((SEG + 1) * 6), 3));
-    m.frustumCulled = false; m.userData = { x: total, w, p: PROJECTS[n] };
-    total += w + GAP; band.add(m);
-    return m;
-  });
-
-  // The band wraps the inside of a drum: far in the middle, sweeping past the viewer at both sides.
-  function bend(shift) {
-    let best = 9, mid = null;
-    for (const m of cards) {
-      const { x, w, p } = m.userData;
-      let c = (((x + w / 2 - shift) % total) + total) % total;
-      if (c > total / 2) c -= total;
-      m.visible = Math.abs(c) < R * 2.1;
-      if (Math.abs(c) < best) { best = Math.abs(c); mid = p; }
-      if (!m.visible) continue;
-      const pos = m.geometry.attributes.position, col = m.geometry.attributes.color;
-      for (let r = 0; r < 2; r++) for (let i = 0; i <= SEG; i++) {
-        const k = r * (SEG + 1) + i, a = (c - w / 2 + w * i / SEG) / R, y = r ? -.5 : .5;
-        const lean = .08 * Math.sin(a * 1.4);
-        pos.setXYZ(k, R * Math.sin(a), y + .2 * Math.sin(a * 1.5), -R * Math.cos(a) + y * lean * 2);
-        const l = Math.max(.12, 1 - .3 * Math.pow(Math.abs(a), 2));
-        col.setXYZ(k, l, l, l);
-      }
-      pos.needsUpdate = col.needsUpdate = true;
-      m.geometry.computeBoundingSphere();
+function layout() {
+  const w = hero.clientWidth, h = hero.clientHeight, phone = w < 820 && h > w, k = Math.max(Math.min(w / 1440, h / 900), .42);
+  cx = w / 2; cy = h * (phone ? .47 : .45);
+  R = phone ? Math.min(w * .66, h * .4) : 470 * k;
+  size = phone ? Math.min(w * .17, 84) : 98 * k;
+  for (const el of tiles) el.style.width = el.style.height = size + 'px';
+  // The word fills the width, its baseline just under the bottom edge.
+  const t = $('wordText'), pad = Math.max(8, w * .009);
+  t.setAttribute('x', 0); t.setAttribute('y', 0); t.setAttribute('font-size', 100);
+  const box = t.getBBox(), fs = Math.min(100 * (w - 2 * pad) / (t.getComputedTextLength() || 540), h * .5);
+  t.setAttribute('font-size', fs); t.setAttribute('x', pad - box.x * fs / 100 - fs * .03); t.setAttribute('y', h + fs * .04);
+  $('line1').style.bottom = fs * .72 + Math.max(2, 6 * k) + 'px';
+}
+function paint() {
+  tiles.forEach((el, i) => {
+    let d = (((base + i / tiles.length) % 1) + 1) % 1, o = Math.min(1, d * 10, (1 - d) * 10), s = 1;
+    if (intro < 2000) {   // tiles appear from the outer edge inward
+      const e = Math.sin(Math.max(0, Math.min(1, (intro - d * 1100) / 850)) * Math.PI / 2);
+      d = Math.max(0, d - .024 * (1 - e)); o *= e; s = .85 + .15 * e;
     }
-    if (mid) $('now').textContent = mid.client;
-  }
-
-  function size() {
-    const w = box.clientWidth, h = box.clientHeight;
-    if (!w || !h) return;
-    gl.setSize(w, h); cam.aspect = w / h;
-    // Fill the height on wide screens; on phones step back so whole ads fit.
-    const tan = Math.tan(cam.fov * Math.PI / 360);
-    const d = Math.max(1 / (tan * 2 * .56), 1.25 / (tan * 2 * cam.aspect));
-    cam.position.set(0, 0, d - R);
-    band.rotation.z = -.05;
-    cam.updateProjectionMatrix(); dirty = true;
-  }
-
-  let pos = cards[0].userData.w / 2, speed = 0, playing = !calm, dirty = true, seen = true, last = 0, held = null, moved = 0;
-  const label = () => { $('pause').textContent = playing ? 'Pause' : 'Play'; };
-  label();
-  $('pause').onclick = () => { playing = !playing; label(); };
-  const unit = () => .56 * box.clientHeight;   // pixels per ribbon unit at the centre, roughly
-
-  box.onpointerdown = e => { if (e.button) return; held = { id: e.pointerId, x: e.clientX }; moved = 0; speed = 0; };
-  addEventListener('pointermove', e => {
-    if (!held || e.pointerId !== held.id) return;
-    const dx = e.clientX - held.x; held.x = e.clientX; moved += Math.abs(dx);
-    if (moved > 5) box.classList.add('drag');
-    pos -= dx / unit(); speed = -dx / unit() * 60; dirty = true;
-  });
-  const drop = () => { held = null; box.classList.remove('drag'); if (calm) speed = 0; };
-  addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
-
-  const ray = new THREE.Raycaster();
-  box.onclick = e => {
-    if (moved > 5) return;
-    const b = box.getBoundingClientRect();
-    ray.setFromCamera({ x: (e.clientX - b.left) / b.width * 2 - 1, y: 1 - (e.clientY - b.top) / b.height * 2 }, cam);
-    const hit = ray.intersectObjects(cards.filter(m => m.visible))[0];
-    if (hit) open(hit.object.userData.p, PROJECTS);
-  };
-  box.onkeydown = e => {
-    const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
-    if (!d) return;
-    e.preventDefault();
-    if (calm) { pos += d * .8; dirty = true; } else speed = d * 2.6;
-  };
-  box.addEventListener('wheel', e => {
-    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
-    e.preventDefault(); pos += e.deltaX / unit(); dirty = true;
-  }, { passive: false });
-
-  const ro = new ResizeObserver(size); ro.observe(box);
-  const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; }); io.observe(box);
-  size();
-  requestAnimationFrame(function tick(t) {
-    requestAnimationFrame(tick);
-    const dt = Math.min((t - last) / 1000, .05); last = t;
-    if (!seen || $('view').open) return;
-    if (!held) {
-      speed *= Math.exp(-3 * dt);
-      const v = speed + (playing ? .16 : 0);
-      if (Math.abs(v) > .001) { pos += v * dt; dirty = true; }
-    }
-    if (!dirty) return;
-    dirty = false; bend(pos); gl.render(scene, cam);
+    // d is distance along the curve; solve for the turn so tiles stay evenly spaced
+    const c = 1 - END, t = (1 - Math.sqrt(1 - d * (1 - END * END))) / c, a = t * TURNS * 2 * Math.PI, r = R * (1 - c * t);
+    if (el === over) s = 1.35;
+    el.style.transform = `translate(${cx + Math.cos(a) * r - size / 2}px,${cy + Math.sin(a) * r - size / 2}px) rotate(${el === over ? 0 : 14 * Math.cos(a)}deg) scale(${s})`;
+    el.style.opacity = o; el.style.zIndex = el === over ? 20 : 1 + Math.floor(d * 10);
   });
 }
-ribbon().catch(flat);
+const name = () => { $('pause').textContent = playing ? 'Pause' : 'Play'; };
+name();
+$('pause').onclick = () => { playing = !playing; name(); };
+let top = scrollY;
+addEventListener('scroll', () => { if (!calm && playing) push += (scrollY - top) * .00006; top = scrollY; }, { passive: true });
+const ro = new ResizeObserver(() => { layout(); paint(); }); ro.observe(hero);
+const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; }); io.observe(hero);
+layout(); paint();
+document.fonts?.load('600 100px Inter').then(layout, () => {});
+requestAnimationFrame(function tick(now) {
+  requestAnimationFrame(tick);
+  const dt = Math.min(now - last, 40); last = now;
+  if (!seen || $('view').open) return;
+  intro += dt;
+  if (playing && !over) base += .00001 * dt;
+  const step = push * (1 - Math.exp(-dt / 110)); base += step; push -= step;
+  paint();
+});
 }

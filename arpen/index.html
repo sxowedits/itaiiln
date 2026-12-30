@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arpen Productions</title>
 <meta name="description" content="Full service production company for advertising: still and video shoots, casting, scouting, crew and travel. Los Angeles and New York.">
-<meta name="claude:search" content="Portfolio website for Arpen Productions. A black page opens on a curved 3D ribbon of advertising campaigns that drifts past and can be dragged; below it are a filterable gallery with a full-size viewer, an about section with client list, and contact details.">
+<meta name="claude:search" content="Portfolio website for Arpen Productions. A white page opens on a slowly turning spiral of square advertising photos above one giant cropped word; below it are a filterable gallery with a full-size viewer, an about section with client list, and contact details.">
 <link rel="icon" href="logo.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono&family=Inter:opsz,wght@14..32,400..700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,14 +17,12 @@
 </header>
 
 <main id="top">
-  <section class="hero">
-    <h1>Arpen Productions</h1>
-    <div id="ribbon" tabindex="0" role="group" aria-label="Ribbon of campaigns. Use the left and right arrow keys to move it. Every project is also in the gallery below."></div>
-    <div class="foot">
-      <p>Full service production for advertising, in Los Angeles and New York.</p>
-      <p id="now"></p>
-      <button id="pause" type="button">Pause</button>
-    </div>
+  <section class="hero" id="hero">
+    <h1 class="sr">Arpen Productions</h1>
+    <div id="orbit" aria-hidden="true"></div>
+    <div class="fade"></div>
+    <svg id="word" aria-hidden="true"><text id="wordText">Productions</text></svg>
+    <div class="line1" id="line1"><p id="label">Full service production for advertising</p><button id="pause" type="button">Pause</button></div>
   </section>
 
   <section id="work" class="band">
@@ -67,7 +65,6 @@
 </dialog>
 
 <script src="projects.js"></script>
-<script src="three.min.js"></script>
 <script src="site.js"></script>
 </body>
 </html>
