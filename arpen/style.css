@@ -27,7 +27,10 @@ header nav a:not(.btn){line-height:44px}
 .cover::before{content:"";position:absolute;inset:0;z-index:1;background:var(--veil)}
 .back{animation:show 1.2s ease-out both}
 .marquee{position:absolute;z-index:1;inset:0;display:flex;align-items:center;overflow:hidden;animation:up .9s var(--ease) .5s both}
+.marquee{translate:0 var(--drop,0)}
 .marquee div,.marquee span{flex:none}
+.marquee span{transform:skewX(var(--lean,0deg))}
+#waves{opacity:0;transition:opacity 1s}#waves.on{opacity:1}
 .marquee div{display:flex;width:max-content;white-space:nowrap;font-size:min(40vh,34vw);line-height:1.3;font-weight:500;letter-spacing:-.045em;animation:slide 36s linear infinite}
 .held .marquee div{animation-play-state:paused}
 .rule{position:absolute;z-index:1;inset:auto max(2.8vw,16px) 7rem;height:2px;background:currentColor;transform-origin:left;animation:line 1.1s cubic-bezier(.76,0,.24,1) 1.2s both}
@@ -65,8 +68,19 @@ h2{font-size:clamp(36px,6vw,88px)}
 #grid{columns:4;column-gap:20px}
 #grid button{display:block;width:100%;padding:0 0 28px;text-align:left;break-inside:avoid;line-height:1.35}
 #grid button:hover{text-decoration:none}
-#grid img{width:100%;height:auto;margin-bottom:10px;transition:opacity .25s}
-#grid button:hover img{opacity:.75}
+.ph{display:block;overflow:hidden;margin-bottom:10px;transition:clip-path .9s cubic-bezier(.22,1,.36,1) var(--wait,0s)}
+#grid img{width:100%;height:auto;transition:transform .9s cubic-bezier(.22,1,.36,1)}
+#grid strong,#grid span{transition:opacity .6s var(--wait,0s)}
+#grid button:hover img{transform:scale(1.05)}
+/* .off is only ever added by motion.js, to things still below the screen */
+#grid .off .ph{clip-path:inset(100% 0 0)}#grid .off img{transform:scale(1.25)}#grid .off strong,#grid .off span{opacity:0}
+.w{display:inline-block;overflow:clip;padding:.05em .04em .2em 0;margin:-.05em -.04em -.2em 0;vertical-align:bottom}
+.w>span{display:inline-block;transition:transform .9s cubic-bezier(.22,1,.36,1) var(--wait,0s)}
+.off .w>span{transform:translateY(120%)}
+#clients span{transition:opacity .4s}#clients .dim{opacity:.22}
+#dance{display:inline-block;white-space:nowrap}#dance span{display:inline-block;white-space:pre}
+#dance.go span{animation:dance .9s ease-in-out var(--wait) 3}#contact:hover #dance span{animation:dance .9s ease-in-out var(--wait) infinite}
+@keyframes dance{25%{transform:translateY(-.22em) rotate(-9deg)}60%{transform:translateY(.04em) rotate(7deg)}}
 #grid strong,#grid span{display:block}
 #grid span{color:var(--soft);font-size:15px}
 

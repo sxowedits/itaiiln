@@ -22,23 +22,28 @@ function filter(t) {
   for (const b of $('filters').children) b.setAttribute('aria-pressed', b.textContent === t);
   $('grid').replaceChildren(...shown.map(p => {
     const b = document.createElement('button'), i = new Image(), c = document.createElement('strong'), s = document.createElement('span');
-    b.type = 'button'; i.src = src(p); i.alt = ''; i.loading = 'lazy';
+    b.type = 'button'; i.loading = 'lazy'; [i.width, i.height] = p.size || []; i.src = src(p); i.alt = '';
     c.textContent = p.client; s.textContent = p.title;
-    b.append(i, c, s); b.onclick = () => open(p, shown);
+    const f = document.createElement('i'); f.className = 'ph'; f.append(i);
+    if (p.moving && !calm) { b.onpointerenter = e => { if (e.pointerType === 'mouse') i.src = `work/${p.file}.gif`; }; b.onpointerleave = () => { i.src = src(p); }; }
+    b.append(f, c, s); b.onclick = () => open(p, shown);
     return b;
   }));
+  dispatchEvent(new Event('gallery'));
 }
 filter('All');
 
 /* Full-size viewer */
 let list = PROJECTS, at = 0;
 function show(n) {
+  const way = Math.sign(n - at);
   at = (n + list.length) % list.length;
   const p = list[at];
   $('vi').src = p.moving && !calm ? `work/${p.file}.gif` : src(p); $('vi').alt = `${p.client}: ${p.title}`;
+  if (!calm) $('vi').animate([{ opacity: 0, transform: way ? `translateX(${way * 60}px)` : 'scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.22,1,.36,1)' });
   $('vt').textContent = p.client; $('vs').textContent = p.title + (p.photo ? `. Photographer: ${p.photo}` : '');
 }
-function open(p, from) { list = from; show(from.indexOf(p)); $('view').showModal(); }
+function open(p, from) { list = from; at = from.indexOf(p); show(at); $('view').showModal(); }
 $('close').onclick = () => $('view').close();
 $('prev').onclick = () => show(at - 1);
 $('next').onclick = () => show(at + 1);
@@ -73,7 +78,8 @@ const tiles = PROJECTS.filter(p => p.spiral !== false).map(p => {
 });
 const tag = $('label').textContent;
 let over = null, playing = !calm, seen = true, base = 0, push = 0, intro = calm ? 9e9 : 0, last = 0;
-let cx, cy, R, size;
+let cx, cy, R, size, mx = 0, my = 0, tx = 0, ty = 0;   // m: eased pointer position, t: its target
+hero.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !calm) { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; } });
 
 function layout() {
   const w = hero.clientWidth, h = hero.clientHeight, phone = w < 820 && h > w, k = Math.max(Math.min(w / 1440, h / 900), .42);
@@ -98,7 +104,7 @@ function paint() {
     // d is distance along the curve; solve for the turn so tiles stay evenly spaced
     const c = 1 - END, t = (1 - Math.sqrt(1 - d * (1 - END * END))) / c, a = t * TURNS * 2 * Math.PI, r = R * (1 - c * t);
     if (el === over) s = 1.35;
-    el.style.transform = `translate(${cx + Math.cos(a) * r - size / 2}px,${cy + Math.sin(a) * r - size / 2}px) rotate(${el === over ? 0 : 14 * Math.cos(a)}deg) scale(${s})`;
+    el.style.transform = `translate(${cx + Math.cos(a) * r - size / 2 - mx * d * 130}px,${cy + Math.sin(a) * r - size / 2 - my * d * 130}px) rotate(${el === over ? 0 : 14 * Math.cos(a)}deg) scale(${s})`;
     el.style.opacity = o; el.style.zIndex = el === over ? 20 : 1 + Math.floor(d * 10);
   });
 }
@@ -106,7 +112,7 @@ const name = () => { $('pause').textContent = playing ? 'Pause' : 'Play'; };
 name();
 $('pause').onclick = () => { playing = !playing; name(); };
 let top = scrollY;
-addEventListener('scroll', () => { if (!calm && playing) push += (scrollY - top) * .00006; top = scrollY; }, { passive: true });
+addEventListener('scroll', () => { if (!calm && playing) push += (scrollY - top) * .00011; top = scrollY; }, { passive: true });
 const ro = new ResizeObserver(() => { layout(); paint(); }); ro.observe(hero);
 const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; }); io.observe(hero);
 layout(); paint();
@@ -116,6 +122,7 @@ requestAnimationFrame(function tick(now) {
   const dt = Math.min(now - last, 40); last = now;
   if (!seen || $('view').open) return;
   intro += dt;
+  if (playing) { mx += (tx - mx) * dt / 300; my += (ty - my) * dt / 300; }
   if (playing && !over) base += .00001 * dt;
   const step = push * (1 - Math.exp(-dt / 110)); base += step; push -= step;
   paint();

@@ -24,6 +24,7 @@
   <section class="cover" id="cover">
     <h1 class="sr">Arpen Productions</h1>
     <img class="full back" src="hero/back.jpg" alt="">
+    <canvas class="full" id="waves" aria-hidden="true"></canvas>
     <div class="marquee" aria-hidden="true"><div><span>Arpen Productions —&nbsp;</span><span>Arpen Productions —&nbsp;</span></div></div>
     <div class="rule"></div>
     <div class="corners">
@@ -54,7 +55,7 @@
   </section>
 
   <section id="about" class="band">
-    <h2>From casting to catering</h2>
+    <h2 class="rise">From casting to catering</h2>
     <div class="cols">
       <p>Founded by Rebecca Schatten in 2006, Arpen is a full-service production company specializing in still and video shoots for advertising. We serve as the liaison between photographers, directors and ad agencies.</p>
       <p>We create an estimate that lets the shoot run within budget and on schedule. Then we take care of everything: casting, scouting, crew, travel, carnets, permits, talent and location contracts, insurance, equipment and, most importantly, catering.</p>
@@ -66,7 +67,7 @@
   </section>
 
   <section id="contact" class="band">
-    <h2>Sound good? Let’s dance.</h2>
+    <h2>Sound good? <span class="sr">Let’s dance.</span><span id="dance" aria-hidden="true">Let’s dance.</span></h2>
     <div>
       <a class="line" href="mailto:hello@arpenproductions.com">hello@arpenproductions.com</a>
       <a class="line" href="tel:+19175231392">+1 917 523 1392</a>
@@ -93,5 +94,6 @@
 
 <script src="projects.js"></script>
 <script src="site.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>
