@@ -87,7 +87,7 @@ h1,h2,p{margin:0}
 .key.down::before{opacity:1;transform:none;transition-duration:.08s,.25s}
 .key>svg,.key>span{position:relative;transition:transform var(--t) var(--spring)}
 .key.down>svg,.key.down>span{transform:scale(.84);transition-duration:.12s}
-#pp span{width:46px;height:46px}
+#pp span{width:58px;height:58px}
 #pp svg{position:absolute;inset:0;transition:transform .45s var(--spring),opacity .18s}
 #pp .pa{opacity:0;transform:scale(.4)}
 .playing #pp .pa{opacity:1;transform:none}
@@ -188,24 +188,24 @@ h1,h2,p{margin:0}
       <div class="meta">
         <div id="names" aria-live="polite"><h1 id="title"></h1><p id="artist"></p></div>
         <button class="chip" id="fav" aria-label="Favorite" aria-pressed="false"><span></span></button>
-        <button class="chip" id="more" aria-label="More" aria-haspopup="menu" aria-expanded="false"><span><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="3" cy="9" r="1.8"/><circle cx="9" cy="9" r="1.8"/><circle cx="15" cy="9" r="1.8"/></svg></span></button>
+        <button class="chip" id="more" aria-label="More" aria-haspopup="menu" aria-expanded="false"><span><svg width="24" height="24" aria-hidden="true"><use href="#apple-ellipsis"/></svg></span></button>
       </div>
       <div class="slider" id="scrub" role="slider" tabindex="0" aria-label="Track position" aria-valuemin="0"><div class="bar"><b></b></div></div>
       <div class="times"><span id="el">0:00</span><span id="rem">-0:00</span></div>
       <div class="transport">
-        <button class="key" id="prev" aria-label="Previous track"><svg width="44" height="30" viewBox="0 0 44 30"><path d="M20 4.2v21.6c0 1.9-1.6 2.6-3.1 1.7L1.6 16.7c-1.4-.9-1.4-2.5 0-3.4L16.900 2.500C18.400 1.600 20 2.300 20 4.200zM42 4.200v21.600c0 1.900-1.600 2.600-3.100 1.700L23.600 16.700c-1.400-.9-1.400-2.500 0-3.400L38.900 2.500C40.400 1.600 42 2.300 42 4.200z"/></svg></button>
-        <button class="key" id="pp" aria-label="Play"><span><svg class="pl" viewBox="0 0 46 46"><path d="M12 7.300v31.400c0 2.500 2 3.500 4.100 2.300l25.200-15.400c2-1.200 2-4 0-5.200L16.100 5C14 3.800 12 4.800 12 7.300z"/></svg><svg class="pa" viewBox="0 0 46 46"><rect x="9" y="5" width="10.500" height="36" rx="3"/><rect x="26.500" y="5" width="10.500" height="36" rx="3"/></svg></span></button>
-        <button class="key" id="next" aria-label="Next track"><svg width="44" height="30" viewBox="0 0 44 30"><path transform="matrix(-1 0 0 1 44 0)" d="M20 4.200v21.600c0 1.900-1.600 2.600-3.100 1.700L1.600 16.700c-1.400-.9-1.400-2.500 0-3.400L16.900 2.500C18.400 1.600 20 2.300 20 4.200zM42 4.200v21.600c0 1.900-1.600 2.600-3.100 1.700L23.600 16.700c-1.400-.9-1.400-2.500 0-3.400L38.900 2.500C40.400 1.600 42 2.300 42 4.200z"/></svg></button>
+        <button class="key" id="prev" aria-label="Previous track"><svg width="52" height="52" aria-hidden="true"><use href="#apple-backward"/></svg></button>
+        <button class="key" id="pp" aria-label="Play"><span><svg class="pl" width="58" height="58" aria-hidden="true"><use href="#apple-play"/></svg><svg class="pa" width="58" height="58" aria-hidden="true"><use href="#apple-pause"/></svg></span></button>
+        <button class="key" id="next" aria-label="Next track"><svg width="52" height="52" aria-hidden="true"><use href="#apple-forward"/></svg></button>
       </div>
       <div class="vol" id="volrow">
-        <svg width="12" height="16" viewBox="0 0 12 16"><path d="M1.500 5h2.600l4.700-4c.7-.6 1.700-.2 1.700.8v12.400c0 1-1 1.400-1.700.8L4.100 11H1.500C.7 11 0 10.400 0 9.500v-3C0 5.600.7 5 1.500 5z"/></svg>
+        <svg width="11" height="20" aria-hidden="true"><use href="#apple-volume-low"/></svg>
         <div class="slider" id="vol" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100"><div class="bar"><b></b></div></div>
-        <svg width="24" height="16" viewBox="0 0 24 16"><path d="M1.500 5h2.600l4.700-4c.7-.6 1.700-.2 1.700.8v12.400c0 1-1 1.400-1.700.8L4.100 11H1.500C.7 11 0 10.400 0 9.500v-3C0 5.600.7 5 1.500 5z"/><path fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" d="M13.500 5.200a4.500 4.500 0 010 5.600M16.500 3a8 8 0 010 10M19.500.9a11.500 11.500 0 010 14.200"/></svg>
+        <svg width="25" height="25" aria-hidden="true"><use href="#apple-volume-high"/></svg>
       </div>
       <div class="dock">
         <button id="blib" aria-label="Library"><svg width="25" height="25" viewBox="0 0 25 25"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 18.500V5.800L21 3v12.700"/><ellipse cx="6.200" cy="18.700" rx="3.900" ry="3.100"/><ellipse cx="18.200" cy="16" rx="3.900" ry="3.100"/></svg></button>
-        <button id="air" aria-label="AirPlay" aria-haspopup="dialog"><svg width="27" height="25" viewBox="0 0 27 25"><use href="#i-air"/></svg><span id="airname"></span></button>
-        <button id="bq" aria-label="Up Next"><svg width="25" height="25" viewBox="0 0 25 25"><circle cx="3.500" cy="5.500" r="1.700"/><circle cx="3.500" cy="12.500" r="1.700"/><circle cx="3.500" cy="19.500" r="1.700"/><path stroke="currentColor" stroke-width="2.200" stroke-linecap="round" d="M9 5.500h13M9 12.500h13M9 19.500h13"/></svg></button>
+        <button id="air" aria-label="AirPlay" aria-haspopup="dialog"><svg width="27" height="27" aria-hidden="true"><use href="#apple-airplay"/></svg><span id="airname"></span></button>
+        <button id="bq" aria-label="Up Next"><svg width="28" height="28" aria-hidden="true"><use href="#apple-queue"/></svg></button>
       </div>
       <div id="menu" class="pop glass" role="menu" tabindex="-1">
         <button role="menuitem" data-m="album">Show album<svg width="20" height="20" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.700" d="M3.500 6.500h13a1 1 0 011 1v9a1 1 0 01-1 1h-13a1 1 0 01-1-1v-9a1 1 0 011-1zM4.500 3.500h11"/></svg></button>
@@ -220,15 +220,15 @@ h1,h2,p{margin:0}
     <div id="head">
       <div class="grab"></div>
       <div class="mini"><div class="th" id="mth"></div><div class="tx"><strong id="mt"></strong><small id="ma"></small></div>
-        <button id="mpp" aria-label="Play or pause"><svg class="pl" width="28" height="28" viewBox="0 0 46 46"><path d="M12 7.300v31.400c0 2.500 2 3.500 4.100 2.300l25.200-15.400c2-1.200 2-4 0-5.200L16.100 5C14 3.800 12 4.800 12 7.300z"/></svg><svg class="pa" width="28" height="28" viewBox="0 0 46 46"><rect x="9" y="5" width="10.500" height="36" rx="3"/><rect x="26.500" y="5" width="10.500" height="36" rx="3"/></svg></button>
-        <button id="mnext" aria-label="Next track"><svg width="30" height="20" viewBox="0 0 44 30"><path transform="matrix(-1 0 0 1 44 0)" d="M20 4.200v21.600c0 1.900-1.600 2.600-3.100 1.700L1.600 16.700c-1.400-.9-1.400-2.500 0-3.400L16.900 2.500C18.400 1.600 20 2.300 20 4.200zM42 4.200v21.600c0 1.900-1.600 2.600-3.100 1.700L23.600 16.700c-1.400-.9-1.400-2.500 0-3.400L38.900 2.500C40.400 1.600 42 2.300 42 4.200z"/></svg></button></div>
+        <button id="mpp" aria-label="Play or pause"><svg class="pl" width="34" height="34" aria-hidden="true"><use href="#apple-play"/></svg><svg class="pa" width="34" height="34" aria-hidden="true"><use href="#apple-pause"/></svg></button>
+        <button id="mnext" aria-label="Next track"><svg width="34" height="34" aria-hidden="true"><use href="#apple-forward"/></svg></button></div>
       <div class="seg"><button id="tq" aria-pressed="true">Up Next</button><button id="tl" aria-pressed="false">Library</button></div>
       <div class="row2">
         <label class="search"><svg width="18" height="18" viewBox="0 0 18 18"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 12l4.500 4.500M13 7.300a5.700 5.700 0 11-11.400 0 5.700 5.700 0 0111.400 0z"/></svg>
           <input id="q" type="search" placeholder="Search" aria-label="Search songs" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
           <button id="clr" aria-label="Clear search" hidden><svg width="18" height="18" viewBox="0 0 18 18"><path fill-rule="evenodd" d="M9 0a9 9 0 110 18A9 9 0 019 0zM5.300 6.500L7.800 9l-2.500 2.500 1.200 1.200L9 10.200l2.500 2.500 1.200-1.200L10.200 9l2.500-2.500-1.200-1.200L9 7.800 6.500 5.300z"/></svg></button></label>
-        <button class="tog" id="shuf" aria-label="Shuffle Up Next" aria-pressed="false"><svg width="23" height="19" viewBox="0 0 23 19"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M1.500 4.500H5c5 0 6 10 11 10h5M1.500 14.500H5c5 0 6-10 11-10h5M18 1.500l3 3-3 3M18 11.500l3 3-3 3"/></svg></button>
-        <button class="tog" id="rep" aria-label="Repeat this song" aria-pressed="false"><svg width="23" height="21" viewBox="0 0 23 21"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 10V8a4 4 0 014-4h14.500M17.500 1l3 3-3 3M21 11v2a4 4 0 01-4 4H2.500M5.500 14l-3 3 3 3M10.500 9.200l1.300-1v5"/></svg></button>
+        <button class="tog" id="shuf" aria-label="Shuffle Up Next" aria-pressed="false"><svg width="22" height="22" aria-hidden="true"><use href="#apple-shuffle"/></svg></button>
+        <button class="tog" id="rep" aria-label="Repeat this song" aria-pressed="false"><svg width="22" height="22" aria-hidden="true"><use href="#apple-repeat"/></svg></button>
       </div>
     </div>
     <div id="list"></div>
@@ -236,7 +236,7 @@ h1,h2,p{margin:0}
 
   <div id="veil"></div>
   <section id="airpop" class="pop glass" role="dialog" aria-label="AirPlay" tabindex="-1">
-    <header><svg width="27" height="25" viewBox="0 0 27 25"><use href="#i-air"/></svg><h2>AirPlay</h2></header>
+    <header><svg width="27" height="27" aria-hidden="true"><use href="#apple-airplay"/></svg><h2>AirPlay</h2></header>
     <div id="devs" role="radiogroup" aria-label="Speakers"></div>
     <p class="note">Sample speakers. Sound stays on this device.</p>
   </section>
@@ -244,7 +244,19 @@ h1,h2,p{margin:0}
 </main>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <g id="i-air"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M7 18.500a10.500 10.500 0 1113 0M9.600 15.200a6.300 6.300 0 117.800 0"/><path d="M12.700 13.800c.4-.5 1.200-.5 1.600 0l6.800 8.400c.6.700.1 1.800-.8 1.800H6.700c-.9 0-1.400-1.100-.8-1.800z"/></g>
+  <symbol id="apple-play" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 4.8c0-1.1 1.2-1.8 2.1-1.2l11.2 7.2c.9.6.9 1.8 0 2.4L8.6 20.4c-.9.6-2.1-.1-2.1-1.2V4.8z"/></symbol>
+  <symbol id="apple-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="5.5" y="4" width="4.5" height="16" rx="1.5"/><rect x="14" y="4" width="4.5" height="16" rx="1.5"/></symbol>
+  <symbol id="apple-backward" viewBox="0 0 24 24" fill="currentColor"><path d="M11.5 12.9l8.4 5.5c.8.5 1.9-.1 1.9-1V6.6c0-.9-1.1-1.5-1.9-1l-8.4 5.5c-.7.4-.7 1.4 0 1.8zm-9 0l8.4 5.5c.8.5 1.9-.1 1.9-1V6.6c0-.9-1.1-1.5-1.9-1l-8.4 5.5c-.7.4-.7 1.4 0 1.8z"/></symbol>
+  <symbol id="apple-forward" viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 11.1L4.1 5.6c-.8-.5-1.9.1-1.9 1v10.8c0 .9 1.1 1.5 1.9 1l8.4-5.5c.7-.4.7-1.4 0-1.8zm9 0l-8.4-5.5c-.8-.5-1.9.1-1.9 1v10.8c0 .9 1.1 1.5 1.9 1l8.4-5.5c.7-.4.7-1.4 0-1.8z"/></symbol>
+  <symbol id="apple-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 2.8l2.8 5.7 6.3.9-4.5 4.4 1.1 6.2L12 17.1 6.3 20l1.1-6.2-4.5-4.4 6.3-.9L12 2.8z"/></symbol>
+  <symbol id="apple-star-fill" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c.4 0 .7.2.9.6l2.6 5.3 5.8.8c.8.1 1.1 1.1.5 1.7l-4.2 4.1 1 5.8c.1.8-.7 1.4-1.4 1L12 19.1l-5.2 2.7c-.7.4-1.5-.2-1.4-1l1-5.8-4.2-4.1c-.6-.6-.3-1.6.5-1.7l5.8-.8 2.6-5.3c.2-.4.5-.6.9-.6z"/></symbol>
+  <symbol id="apple-ellipsis" viewBox="0 0 24 24" fill="currentColor"><circle cx="5.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></symbol>
+  <symbol id="apple-shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
+  <symbol id="apple-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol>
+  <symbol id="apple-airplay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"/><polygon points="12 15 17 21 7 21 12 15" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="apple-queue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><circle cx="4" cy="6" r="1.2" fill="currentColor" stroke="none"/><line x1="8.5" y1="6" x2="20.5" y2="6"/><circle cx="4" cy="12" r="1.2" fill="currentColor" stroke="none"/><line x1="8.5" y1="12" x2="20.5" y2="12"/><circle cx="4" cy="18" r="1.2" fill="currentColor" stroke="none"/><line x1="8.5" y1="18" x2="20.5" y2="18"/></symbol>
+  <symbol id="apple-volume-low" viewBox="2 3 9.2 18" fill="currentColor"><path d="M11 5L6 9H3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h3l5 4V5z"/></symbol>
+  <symbol id="apple-volume-high" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.9"><path d="M11 5L6 9H3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h3l5 4V5z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.5 9.5 0 0 1 0 13"/></symbol>
   <path id="i-plus" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10 3v14M3 10h14"/>
 </defs></svg>
 
@@ -376,7 +388,7 @@ function paintTime(){
   $('scrub').setAttribute('aria-valuemax',d);$('scrub').setAttribute('aria-valuenow',p);$('scrub').setAttribute('aria-valuetext',`${fmt(p)} of ${fmt(d)}`);
 }
 function paintVol(){$('vol').style.setProperty('--p',vol);$('vol').setAttribute('aria-valuenow',Math.round(vol*100));audio.volume()}
-const star=on=>`<svg width="19" height="19" viewBox="0 0 20 20"><path ${on?'':'fill="none" '}stroke="currentColor" stroke-width="1.700" stroke-linejoin="round" d="M10 1.800l2.500 5.200 5.700.8-4.100 4 1 5.700L10 14.800l-5.100 2.700 1-5.700-4.100-4 5.700-.8z"/></svg>`;
+const star=on=>`<svg width="21" height="21" aria-hidden="true"><use href="#apple-star${on?'-fill':''}"/></svg>`;
 function paintFav(){const on=favs.has(song().id);$('fav').setAttribute('aria-pressed',on);$('fav').firstChild.innerHTML=star(on)}
 function paintSong(){
   const s=song(),n=$('names');$('title').textContent=$('mt').textContent=s.title;$('artist').textContent=$('ma').textContent=s.a.by;
