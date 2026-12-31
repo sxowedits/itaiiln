@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>iPod nano concept</title>
-<meta name="claude:search" content="An iPod nano 7th generation concept with new software, drawn at the real 240 by 432 screen size inside a nano body with working Home, sleep and volume buttons. It has a Dynamic Island for music and timers, a Home Screen, lock screen, app switcher and Control Center, plus Music with synthesized songs, Clock, Calculator, Notes, Calendar, Photos, Bricks and Settings, and a second page with Reminders, Fitness, Breathe, Sketch, Piano, Metronome, 2048, Snake and Convert.">
+<meta name="claude:search" content="An iPod nano 7th generation concept with new software, drawn at the real 240 by 432 screen size inside a nano body with working Home, sleep and volume buttons. It has a Dynamic Island for music and timers, a Home Screen, lock screen with an optional passcode, app switcher and Control Center, plus Music with synthesized songs, Clock, Calculator, Notes, Calendar, Photos, Bricks and Settings, and a second page with Reminders, Fitness, Breathe, Sketch, Piano, Metronome, 2048, Snake and Convert.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -508,6 +508,12 @@ body{display:block;background:radial-gradient(120% 80% at 50% 20%,color-mix(in s
 .kp{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 8px 8px}.kp button{border-radius:16px;background:light-dark(#fff,#2c2c2e);font-size:20px;display:grid;place-items:center}.kp button:active{background:light-dark(#d1d1d6,#5a5a5e)}.kp .w2{grid-column:span 2}.kp [data-p1=del],.kp [data-p1=swap],.kp [data-p1="±"],.kp [data-p1=C]{background:light-dark(#dcdce2,#48484a)}
 .cir.r{display:inline-block;position:static;height:68px;padding:0}.cir.r::after{display:none}.wrk .cir{margin:0 auto}#skt .lg,#g48 .lg{box-shadow:inset 0 0 0 .5px var(--hair)}
 .fitc b{color:#b9f250}.fitc button{background:#ff453a40;color:#ff8178}
+/* Passcode */
+#pass{position:absolute;inset:0;z-index:28;color:#fff;color-scheme:dark;opacity:0;visibility:hidden;background:#101218b8;-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-filter:blur(30px) saturate(1.5);touch-action:none;text-align:center}
+#pst{position:absolute;inset:48px 10px auto;font-size:15px;line-height:20px;font-weight:600;font-variant-numeric:tabular-nums}#psd{position:absolute;inset:81px 0 auto;display:flex;justify-content:center;gap:17px}#psd i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1.300px #fff;transition:background .12s}#psd i.on{background:#fff}
+#psd.shake{animation:psh .4s}@keyframes psh{20%{transform:translateX(-11px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(3px)}}
+#psk{position:absolute;left:50%;top:112px;width:212px;margin-left:-106px;display:grid;grid-template-columns:repeat(3,64px);gap:11px 10px}#psk button{height:64px;border-radius:50%;background:#ffffff2b;font-size:27px;font-weight:400;transition:background .3s,opacity .2s;touch-action:none}#psk button:active{background:#ffffff80;transition:none}#psk .t{background:none;font-size:13px;font-weight:600}#psk .t:active{opacity:.5}#psk.off [data-p2]:not(.t){opacity:.35}
+#pse{position:absolute;inset:0;z-index:2;background:#101218;display:none;align-content:center;justify-items:center;gap:10px;padding:34px 18px 14px;font-size:14px;line-height:19px}#pse.on{display:grid}#pse strong{font-size:19px;line-height:24px}#pse button{width:190px;height:46px;border-radius:23px;background:#ffffff2b;font-weight:600;font-size:15px}#pse .er{background:#ff453a;color:#000;margin-top:10px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}.playing .eq i{transform:scaleY(.8)}}
 </style>
 </head>
@@ -603,6 +609,7 @@ body{display:block;background:radial-gradient(120% 80% at 50% 20%,color-mix(in s
   <div class="vs" id="cbr" role="slider" tabindex="0" aria-label="Brightness"><b></b><svg width="27" height="27" aria-hidden="true"><use href="#i-sun"/></svg></div><div class="vs" id="cvo" role="slider" tabindex="0" aria-label="Volume"><b></b><svg width="29" height="29" aria-hidden="true"><use href="#i-vol3"/></svg></div>
   <button data-q="torch" aria-label="Flashlight"><svg width="27" height="27" aria-hidden="true"><use href="#i-torch"/></svg></button><button data-q="timer" aria-label="Timer"><svg width="27" height="27" aria-hidden="true"><use href="#i-timer"/></svg></button><button data-q="dark" aria-label="Dark mode"><svg width="26" height="26" aria-hidden="true"><use href="#i-moon"/></svg></button><button data-q="full" aria-label="Full screen"><svg width="25" height="25" aria-hidden="true"><use href="#i-full"/></svg></button>
   <button data-q="lock" aria-label="Lock"><svg width="25" height="25" aria-hidden="true"><use href="#i-lock"/></svg></button><button data-q="power" aria-label="Power off"><svg width="26" height="26" aria-hidden="true"><use href="#i-power"/></svg></button></div></section>
+<section id="pass" role="dialog" aria-label="Passcode" inert><p id="pst" role="status"></p><div id="psd"><i></i><i></i><i></i><i></i></div><div id="psk"></div><div id="pse"><strong>Erase this iPod?</strong><span>A forgotten passcode can’t be recovered. Erasing removes it, along with your notes, reminders, playlists and settings.</span><button class="er" data-er="yes">Erase iPod</button><button data-er="no">Cancel</button></div></section>
 <div id="stat"><span id="tm"></span><span><svg id="wf" width="19" height="19"><use href="#i-wifi"/></svg><span id="bat" hidden><i></i></span></span></div>
 <button id="bub" aria-label="Timer"><svg width="22" height="22" aria-hidden="true"><use href="#i-timer"/></svg></button>
 <div id="dot" role="button" tabindex="0" aria-label="Dynamic Island"><div id="dc"></div><div id="dx"></div></div>
@@ -1182,9 +1189,9 @@ if(hot?.ready)hot.ready(start);else start(hot?.data??{});
 {
 const ph=$('phone'),W=()=>ph.clientWidth,HH=()=>ph.clientHeight,lerp=(a,b,t)=>a+(b-a)*t;
 const OK='nano-os-1';let sv={};try{sv=JSON.parse(localStorage.getItem(OK))||{}}catch{}
-const st={wp:-3,own:'',look:'auto',h24:!/[ap]m/i.test(new Date().toLocaleTimeString()),bright:1,hap:true,dMusic:true,cs:6,notes:[{id:1,t:'Welcome to your iPod\nTap the black pill for shortcuts, or play a song and press Home to see it grow.',at:Date.now()},{id:2,t:'Packing list\nCharger\nHeadphones\nBlue jacket',at:Date.now()-864e5}],ev:{},hi:0,td:[{id:1,t:'Charge the iPod',d:0},{id:2,t:'Swipe Home for more apps',d:0}],fit:{},wo:null,bpm:100,sig:4,hi48:0,hiS:0,...sv,dd:22,dy:15};if(!st.air){st.air=1;if(st.wp===-1)st.wp=-3}
+const st={wp:-3,own:'',look:'auto',h24:!/[ap]m/i.test(new Date().toLocaleTimeString()),bright:1,hap:true,dMusic:true,cs:6,notes:[{id:1,t:'Welcome to your iPod\nTap the black pill for shortcuts, or play a song and press Home to see it grow.',at:Date.now()},{id:2,t:'Packing list\nCharger\nHeadphones\nBlue jacket',at:Date.now()-864e5}],ev:{},hi:0,pc:'',pcs:'',pcf:0,pct:0,td:[{id:1,t:'Charge the iPod',d:0},{id:2,t:'Swipe Home for more apps',d:0}],fit:{},wo:null,bpm:100,sig:4,hi48:0,hiS:0,...sv,dd:22,dy:15};if(!st.air){st.air=1;if(st.wp===-1)st.wp=-3}
 const cases=[['Slate','#4b4e55'],['Silver','#c9ccd1'],['Red','#c8102e'],['Pink','#ee5f8f'],['Yellow','#d9d13a'],['Green','#6cc04a'],['Blue','#3fa7d6'],['Purple','#8a63b8']];
-const keep=()=>{try{localStorage.setItem(OK,JSON.stringify(st))}catch{}};
+let erased=false;const keep=()=>{if(!erased)try{localStorage.setItem(OK,JSON.stringify(st))}catch{}};
 const buzz=(p=8)=>{if(st.hap)try{navigator.vibrate?.(p)}catch{}};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const pad=n=>String(n).padStart(2,'0');
@@ -1279,10 +1286,35 @@ function find(){const w=wordsOf($('spq').value),t=x=>w.every(k=>x.toLowerCase().
 $('spq').oninput=find;$('spill').onclick=()=>spot(true);
 $('spot').onclick=e=>{const b=e.target.closest('button');if(!b){if(!e.target.closest('label'))spot(false);return}if(b.dataset.app)openApp(b.dataset.app);else if(b.dataset.ss){playList([+b.dataset.ss]);openApp('music')}else if(b.dataset.sn){openApp('notes');editNote(+b.dataset.sn)}};
 
+/* ===== Passcode. Kept scrambled in this browser; it guards the prototype, not real secrets ===== */
+const pcHash=c=>{let a=0x9dc5811c,b=0x41c6ce57;for(const x of st.pcs+c+st.pcs){const k=x.charCodeAt(0);a=Math.imul(a^k,2654435761);b=Math.imul(b^k,1597334677);a^=b>>>15;b^=a>>>13}return(a>>>0).toString(36)+(b>>>0).toString(36)};
+let pm=null,pin='',pin1='',pDone=null,pBusy=false;const passUp=()=>pm!==null;
+const passView=o=>{$('pass').style.opacity=o;$('pass').style.visibility=o>.01?'visible':'hidden'};
+const passT={enter:'Enter passcode',old:'Enter current passcode',new1:'Choose a passcode',new2:'Enter it again'};
+/* mode: enter (Lock Screen), old (prove it is you), new1 then new2 (choose and confirm) */
+function passOpen(m,done){pm=m;pin=pin1='';pDone=done;pBusy=false;$('pass').inert=false;$('pass').style.transition='opacity .25s,visibility .25s';passView(1);passMsg();passPaint();$('w-settings').inert=$('lock').inert=true;tone()}
+function passShut(){if(pm===null)return;pm=null;pDone=null;pin=pin1='';$('pass').inert=true;$('pass').style.transition='opacity .25s,visibility .25s';passView(0);$('lock').inert=!locked;seen()}
+const passMsg=t=>$('pst').textContent=t||passT[pm];
+const passWait=()=>Math.max(0,Math.ceil((st.pct-Date.now())/1000));
+function passPaint(){const w=pm==='enter'||pm==='old'?passWait():0;[...$('psd').children].forEach((d,i)=>d.className=i<pin.length?'on':'');$('psk').classList.toggle('off',!!w);if(w)passMsg('Try again in '+mm(w*1000));else if(/^Try/.test($('pst').textContent))passMsg();$('psx').textContent=pin?'Delete':'Cancel';$('psf').style.visibility=pm==='enter'||pm==='old'?'':'hidden'}
+function passBad(t){pBusy=true;buzz([50,50,50]);passMsg(t);const d=$('psd');d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');setTimeout(()=>{pBusy=false;pin='';if(pm!==null)passPaint()},420)}
+function passKey(k){if(pm===null||pBusy||$('pse').classList.contains('on'))return;const check=pm==='enter'||pm==='old';if(k==='x'){if(pin){pin=pin.slice(0,-1);passPaint()}else passShut();return}
+  if(check&&passWait()||pin.length>3)return;pin+=k;buzz(6);passPaint();if(pin.length<4)return;const m=pm;pBusy=true;
+  setTimeout(()=>{if(pm!==m)return;pBusy=false;if(check){if(pcHash(pin)===st.pc){st.pcf=0;st.pct=0;keep();const f=pDone;if(m==='enter')passShut();f?.();return}st.pcf++;if(st.pcf>=5){st.pct=Date.now()+Math.min(300,30*2**(st.pcf-5))*1000}keep();return passBad('Wrong passcode')}
+    if(m==='new1'){pin1=pin;pin='';pm='new2';passMsg();return passPaint()}if(pin!==pin1){pm='new1';pin1='';return passBad('Codes didn’t match. Choose again')}
+    st.pcs=Math.random().toString(36).slice(2);st.pc=pcHash(pin);st.pcf=st.pct=0;keep();passShut();paintSet();buzz();alertDot('lock','Passcode on')},130)}
+/* Keys act on touch so fast typing never drops a digit; the click is for keyboards and screen readers */
+$('psk').innerHTML=['1','2','3','4','5','6','7','8','9','f','0','x'].map(k=>k==='f'?'<button id="psf" class="t">Forgot?</button>':`<button data-p2="${k}"${k==='x'?' id="psx" class="t"':''}>${k==='x'?'Cancel':k}</button>`).join('');
+$('psk').addEventListener('pointerdown',e=>{const k=e.target.closest('[data-p2]')?.dataset.p2;if(k&&k!=='x')passKey(k)});$('psk').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='psf')return $('pse').classList.add('on');if(b.dataset.p2==='x'||!e.detail)passKey(b.dataset.p2)};
+$('pse').onclick=e=>{const k=e.target.closest('button')?.dataset.er;if(k==='no')$('pse').classList.remove('on');else if(k==='yes'){erased=true;try{localStorage.removeItem(OK);localStorage.removeItem('nano-music-1')}catch{}location.reload()}};
+addEventListener('keydown',e=>{if(pm===null||power!=='on'||e.metaKey||e.ctrlKey)return;if(/^\d$/.test(e.key))passKey(e.key);else if(e.key==='Backspace'&&pin)passKey('x');else if(e.key==='Escape')passShut()});
+/* Anything that would unlock goes through here first */
+function guard(go){if(!locked||!st.pc)return go();if(ccS.x>0)ccOpen(false);lockS.go(1);passOpen('enter',go)}
+
 /* ===== Lock screen and Control Center, both pulled down from the top ===== */
 const lockS=makeSpring(1,x=>{x=Math.min(x,1);$('lock').style.transform=x<1?`translate3d(0,${-(1-x)*(HH()+4)}px,0)`:'';$('lock').style.borderRadius=x<1?'0 0 44px 44px':'';$('lock').style.visibility=x>.002?'visible':'hidden'},210,27);
-function setLock(on,v,quiet){const was=locked;locked=on;$('lock').inert=!on;if(on){spot(false);ccOpen(false);document.activeElement?.blur?.()}lockS.go(on?1:0,v);if(was&&!on&&!quiet){buzz();alertDot('unlock','',900)}if(!on)hooks[front]?.open?.();else hooks[front]?.close?.();seen()}
-drag($('lock'),'.none',(axis)=>axis==='y'?{axis:'y',move(d){lockS.set(clamp(1+d/HH(),0,1))},end(v){setLock(!(lockS.x+v/HH()*.2<.78),v/HH())}}:null);
+function setLock(on,v,quiet){if(on)passShut();const was=locked;locked=on;$('lock').inert=!on;if(on){spot(false);ccOpen(false);document.activeElement?.blur?.()}lockS.go(on?1:0,v);if(was&&!on&&!quiet){buzz();alertDot('unlock','',900)}if(!on)hooks[front]?.open?.();else hooks[front]?.close?.();seen()}
+drag($('lock'),'.none',(axis)=>axis!=='y'?null:st.pc?{axis:'y',move(d){$('pass').style.transition='none';passView(clamp(-d/150,0,1))},end(v){const o=+$('pass').style.opacity;o>.4||v<-500&&o>.05?guard(()=>setLock(false)):($('pass').style.transition='opacity .25s,visibility .25s',passView(0))}}:{axis:'y',move(d){lockS.set(clamp(1+d/HH(),0,1))},end(v){setLock(!(lockS.x+v/HH()*.2<.78),v/HH())}});
 const ccS=makeSpring(0,x=>{const c=clamp(x,0,1);$('cc').style.opacity=c;$('cc').style.visibility=c>.01?'visible':'hidden';$('ccg').style.transform=`scale(${.8+.2*x}) translateY(${(x-1)*60}px)`},260,26);
 function ccOpen(on,v){$('cc').inert=!on;ccS.go(on?1:0,v);if(on)paintCC();setTimeout(tone)}
 drag($('stat'),'.none',(axis,dx,dy)=>{if(axis!=='y')return null;if(ccS.x>.5)return dy<0?{axis:'y',move(d){ccS.set(clamp(1+d/260,0,1))},end(v){ccOpen(v>200||ccS.x>.7&&v>-200,v/260)}}:null;if(dy<0)return null;
@@ -1292,7 +1324,7 @@ let stX=0;$('stat').addEventListener('pointerdown',e=>stX=e.clientX-ph.getBoundi
 drag($('cc'),'.vs',(axis,dx,dy)=>axis==='y'&&dy<0?{axis:'y',move(d){ccS.set(clamp(1+d/300,0,1))},end(v){ccOpen(v>-100&&ccS.x>.75,v/300)}}:null);
 $('cc').onclick=e=>{if(e.target===$('cc'))ccOpen(false)};
 const quick={torch(){torch(!torchOn)},timer(){openLocked('clock');clk='t';paintClock()},dark(){st.look=isDark()?'light':'dark';keep();apply()},full(){fullscreen()},lock(){ccOpen(false);sleep()},power(){ccOpen(false);$('pow').classList.add('on')}};
-const openLocked=id=>{if(ccS.x>0)ccOpen(false);if(locked)setLock(false,0,true);openApp(id)};
+const openLocked=id=>guard(()=>{if(ccS.x>0)ccOpen(false);if(locked)setLock(false,0,true);openApp(id)});
 $('ccg').addEventListener('click',e=>{const q=e.target.closest('[data-q]')?.dataset.q;if(q){buzz();quick[q]();paintCC()}});
 ph.addEventListener('click',e=>{const c=e.target.closest('[data-c]')?.dataset.c;if(!c)return;buzz(5);c==='pp'?setPlaying(!playing):c==='next'?next():prev()});
 function paintCC(){$('cbr').style.setProperty('--p',st.bright);$('cvo').style.setProperty('--p',vol);const on={torch:torchOn,dark:isDark(),full:!!document.fullscreenElement,timer:!!T.end};document.querySelectorAll('#ccg [data-q]').forEach(b=>b.classList.toggle('on',!!on[b.dataset.q]))}
@@ -1308,7 +1340,7 @@ $('lkt').onclick=()=>openLocked('clock');$('lkm').querySelector('.mrow').onclick
 
 /* ===== Power ===== */
 let power='on',pT=0;const blk=(...c)=>$('blk').className='over '+c.join(' ');
-function sleep(){if(power!=='on')return;buzz();power='sleep';torch(false);setLock(true);blk('on','sleep');paintDot()}
+function sleep(){if(power!=='on')return;passShut();buzz();power='sleep';torch(false);setLock(true);blk('on','sleep');paintDot()}
 function wake(){power='on';blk();lockS.set(1);seen()}
 async function shutdown(){$('pow').classList.remove('on');power='bye';setPlaying(false);tStop();sw.t0&&swToggle();torch(false);blk('on','bye');await wait(1300);setLock(true);lockS.set(1);if(front!=='home'){hooks[front]?.close?.();for(const k in wins)wins[k].el.style.display='none';front='home';$('home').style.visibility='';homeS(0)}recent.length=0;switching=false;$('sws').classList.remove('on');if(npOpen)setPlayer(false);blk('on','off');power='off';paintDot();await wait(500);if(power==='off')blk('on','off','hint');await wait(3500);if(power==='off')blk('on','off')}
 async function boot(){power='boot';buzz(20);blk('on','boot');await wait(2300);wake()}
@@ -1537,10 +1569,11 @@ function paintSet(){const e=$('w-settings'),y=e.firstChild?.scrollTop||0,sx=e.qu
   <p class="gt">Case</p><div class="grp"><div class="cases">${cases.map((c,i)=>`<button data-cs="${i}" aria-pressed="${st.cs===i}" aria-label="${c[0]}" style="background:${c[1]}"></button>`).join('')}</div></div>
   <p class="gt">Wallpaper</p><div class="grp"><div class="wps">${[-3,...(st.own?[-2]:[]),-1,...albums.keys()].map(i=>`<button data-w="${i}" aria-pressed="${st.wp===i}" aria-label="${i<0?i===-3?'Air':i===-1?'Dusk':'Your photo':albums[i].name}"${i<0?` style="background-image:${wpCss(i)}"`:` class="A${i}"`}></button>`).join('')}</div></div>
   <p class="gt">Display</p><div class="grp"><div class="sr" style="padding:8px 0"><div class="sg" style="flex:1;margin:0 12px">${['auto','light','dark'].map(l=>`<button data-l="${l}" aria-pressed="${st.look===l}">${l[0].toUpperCase()+l.slice(1)}</button>`).join('')}</div></div>${rng('bright','Bright',0,1,.01)}${tog('h24','24-hour time','timer','#ff9500')}${tog('hap','Vibration','bolt','#ff375f')}</div>
+  <p class="gt">Passcode</p><div class="grp">${st.pc?act('pchg','Change','lock','#34c759')+act('poff','Turn off','unlock','#8e8e93'):act('pon','Turn on','lock','#34c759')}</div><p class="gn">${st.pc?'You need your code to unlock this iPod.':'Ask for a 4-digit code to unlock.'}</p>
   <p class="gt">Power</p><div class="grp">${act('sleep','Lock','lock','#8e8e93')}${act('restart','Restart','over','#34c759')}${act('off','Turn off','power','#ff3b30')}</div>
   <p class="gt">About</p><div class="grp"><div class="sr"><span>Name</span><small>iPod nano</small></div><div class="sr"><span>Songs</span><small>${songs.length}</small></div><div class="sr"><span>Screen</span><small>${W()} × ${HH()}</small></div></div></div>`;e.firstChild.scrollTop=y;e.querySelector('.wps').scrollLeft=sx}
 $('w-settings').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;buzz(6);
-  if(d.cs)st.cs=+d.cs;else if(d.t){st[d.t]=!st[d.t];b.setAttribute('aria-checked',st[d.t])}else if(d.w)st.wp=+d.w;else if(d.l)st.look=d.l;else if(d.a==='full')return fullscreen();else if(d.a==='sleep')return sleep();else if(d.a==='off')return $('pow').classList.add('on');else if(d.a==='restart')return shutdown().then(()=>{if(power==='off')boot()});
+  if(d.cs)st.cs=+d.cs;else if(d.t){st[d.t]=!st[d.t];b.setAttribute('aria-checked',st[d.t])}else if(d.w)st.wp=+d.w;else if(d.l)st.look=d.l;else if(d.a==='full')return fullscreen();else if(d.a==='pon')return passOpen('new1');else if(d.a==='pchg')return passOpen('old',()=>passOpen('new1'));else if(d.a==='poff')return passOpen('old',()=>{st.pc='';keep();passShut();paintSet();alertDot('unlock','Passcode off')});else if(d.a==='sleep')return sleep();else if(d.a==='off')return $('pow').classList.add('on');else if(d.a==='restart')return shutdown().then(()=>{if(power==='off')boot()});
   keep();apply();if(!d.t)paintSet()};
 $('w-settings').oninput=e=>{const k=e.target.dataset.r;if(!k)return;const i=e.target;st[k]=+i.value;i.style.setProperty('--p',(i.value-i.min)/(i.max-i.min)*100+'%');keep();apply()};
 Object.assign(hooks,{settings:{open:paintSet},notes:{open:paintNotes,close(){if(note)closeNote()}},calendar:{open:paintCal},photos:{open:()=>{if(!$('pvs'))paintPhotos()}}});
@@ -1548,7 +1581,7 @@ Object.assign(hooks,{settings:{open:paintSet},notes:{open:paintNotes,close(){if(
 /* ===== Shared upkeep ===== */
 const dm=matchMedia('(prefers-color-scheme:dark)'),isDark=()=>st.look==='auto'?(document.documentElement.dataset.theme||(dm.matches?'dark':'light'))==='dark':st.look==='dark';
 function apply(){ph.classList.toggle('lw',st.wp===-3&&!isDark());ph.style.colorScheme=st.look==='auto'?'':st.look;ph.style.setProperty('--wp',wpCss(st.wp));ph.style.setProperty('--dd',st.dd+'px');ph.style.setProperty('--dy',st.dy+'px');document.body.style.setProperty('--case',cases[st.cs][1]);document.body.style.setProperty('--glass',st.cs?'#f7f7f9':'#17181b');dim();tick2();paintDot();tone();paintCC()}
-function tone(){let light=false;if(!locked&&front!=='home'&&!switching&&ccS.to<.5&&!isDark()&&!['calculator','bricks','fitness','breathe','snake','piano'].includes(front)){light=true;if(front==='music'&&(npOpen||here().el.classList.contains('tint')))light=false;if(front==='photos'&&$('pv')?.classList.contains('on'))light=false}if((locked||front==='home')&&!switching&&ccS.to<.5&&ph.classList.contains('lw')&&!$('spot').classList.contains('on')&&!torchOn)light=true;$('stat').classList.toggle('dk',light);$('hb').classList.toggle('dk',light)}
+function tone(){let light=false;if(!locked&&front!=='home'&&!switching&&ccS.to<.5&&!isDark()&&!['calculator','bricks','fitness','breathe','snake','piano'].includes(front)){light=true;if(front==='music'&&(npOpen||here().el.classList.contains('tint')))light=false;if(front==='photos'&&$('pv')?.classList.contains('on'))light=false}if(passUp())light=false;else if((locked||front==='home')&&!switching&&ccS.to<.5&&ph.classList.contains('lw')&&!$('spot').classList.contains('on')&&!torchOn)light=true;$('stat').classList.toggle('dk',light);$('hb').classList.toggle('dk',light)}
 function paintWid(){const d=new Date(),v=st.ev[dk(d)]||[],w=$('wcal').children;w[0].textContent=d.toLocaleDateString('en',{weekday:'long'});w[1].textContent=d.getDate();w[2].textContent=v.length?v.join(', '):'No events today'}
 let minute='';
 function tick2(){const d=new Date(),t=hm(d);if(t+st.h24!==minute){minute=t+st.h24;$('tm').textContent=t;$('lkc').children[1].textContent=t;document.querySelector('.aod b').textContent=t;const l=d.toLocaleDateString('en',{weekday:'long',month:'long',day:'numeric'});$('lkc').children[0].textContent=l;document.querySelector('.aod p').textContent=l;paintWid()}
@@ -1556,7 +1589,7 @@ function tick2(){const d=new Date(),t=hm(d);if(t+st.h24!==minute){minute=t+st.h2
   if(front==='clock'&&clk==='w')$('w-clock').querySelectorAll('[data-z]').forEach(b=>{const[,z]=zones[b.dataset.z];b.textContent=hm(d,z);$('w-clock').querySelector(`[data-zd="${b.dataset.z}"]`).textContent=d.toLocaleDateString('en',{weekday:'long',timeZone:z})})}
 function pulse(){const v={fit:mm(woMs()),timer:mm(left()),sw:cs(swT()).slice(0,front==='clock'&&!locked?8:5),el:fmt(Math.round(pos)),rem:'-'+fmt(song().dur-Math.round(pos))};document.querySelectorAll('[data-live]').forEach(e=>{const t=v[e.dataset.live];if(e.textContent!==t)e.textContent=t});const p=pos/song().dur;$('lkm').querySelector('.prog b').style.setProperty('--p',p);$('dx').querySelector('.prog b')?.style.setProperty('--p',p)}
 osHook=()=>{const s=song();for(const x of['wmus','lkm','ccm']){const e=$(x);e.querySelector('strong').textContent=s.title;e.querySelector('small').textContent=s.a.by;const c=e.querySelector('.cv');if(c)c.className='cv a'+s.a.i}if(!playing&&ph.dataset.pl)pausedAt=performance.now();ph.dataset.pl=playing?'1':'';paintDot()};
-setInterval(()=>{if(T.end&&Date.now()>=T.end){T.end=T.left=0;big='done';if(power==='sleep')wake();paintClock();paintDot();clearTimeout(beep);ding()}pulse();tone();paintDot()},250);
+setInterval(()=>{if(T.end&&Date.now()>=T.end){T.end=T.left=0;big='done';if(power==='sleep')wake();paintClock();paintDot();clearTimeout(beep);ding()}pulse();tone();paintDot();if(passUp()&&!pBusy)passPaint()},250);
 setInterval(tick2,1000);setInterval(()=>{if(front==='clock'&&clk==='s'&&sw.t0)pulse()},40);
 navigator.getBattery?.().then(b=>{const f=()=>{$('bat').hidden=false;$('bat').firstElementChild.style.width=b.level*100+'%';$('bat').classList.toggle('ch',b.charging);if(charge===false&&b.charging)alertDot('bolt',Math.round(b.level*100)+'%',2200);charge=b.charging};f();b.onlevelchange=b.onchargingchange=f}).catch(()=>{});
 const net=()=>$('wf').style.display=navigator.onLine?'':'none';net();addEventListener('online',net);addEventListener('offline',net);
@@ -1564,7 +1597,7 @@ dm.addEventListener('change',apply);addEventListener('contextmenu',e=>{if(!e.tar
 addEventListener('keydown',e=>{if(e.key==='Escape'&&front!=='music'){if(big)fold();else if(ccS.x>.5)ccOpen(false);else if($('spot').classList.contains('on'))spot(false);else goHome()}});
 addEventListener('resize',()=>{if(front!=='home'&&!switching){wins[front].p=FULL();draw(wins[front])}paintDot()});
 /* Case buttons: Home (once for Home, twice for open apps), volume, play */
-{let t=0,up=0;const press=()=>{buzz(10);if(power==='sleep')return wake();if(power!=='on')return;if($('pow').classList.contains('on'))return $('pow').classList.remove('on');if(torchOn)return torch(false);if(big==='done'){big=null;return paintDot()}if(big)return fold();if(ccS.to>.5)return ccOpen(false);if(locked)return setLock(false);if($('spot').classList.contains('on'))return spot(false);
+{let t=0,up=0;const press=()=>{buzz(10);if(power==='sleep')return wake();if(power!=='on')return;if($('pow').classList.contains('on'))return $('pow').classList.remove('on');if(torchOn)return torch(false);if(big==='done'){big=null;return paintDot()}if(big)return fold();if(ccS.to>.5)return ccOpen(false);if(passUp())return passShut();if(locked)return guard(()=>setLock(false));if($('spot').classList.contains('on'))return spot(false);
   if(switching)return goHome();if(t){clearTimeout(t);t=0;if(front==='home'){if(!recent.length)return;front=recent[0]}return startSwitch()}t=setTimeout(()=>{t=0;if(front==='home')turn(0);else goHome()},240)};
  /* Act on release: a browser can drop the click when a press follows a swipe */
  $('hm').addEventListener('pointerup',()=>{up=performance.now();press()});$('hm').onclick=()=>{if(performance.now()-up>500)press()};
