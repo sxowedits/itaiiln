@@ -490,6 +490,7 @@ pub fn probe(mtm: MainThreadMarker) {
     normal.hide();
     let hidden = sys::cursor_visible();
     normal.show();
+    std::thread::sleep(Duration::from_millis(300)); // the window server takes a moment
     println!("cursor visible: {before}, hidden: {hidden}, shown again: {}", sys::cursor_visible());
     println!("screen recording allowed: {}", crate::eye::allowed());
     println!("keyboard: {}, video: {}, microphone: {}", sys::keyboard_language(), sys::video_playing(), mic::describe());
