@@ -1,0 +1,65 @@
+name: Glide for Mac
+
+on:
+  push:
+    paths: [glide-mac/**, .github/workflows/glide-mac.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: glide-mac
+
+jobs:
+  test:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            glide-mac/target
+          key: test-${{ hashFiles('glide-mac/Cargo.lock') }}
+      - run: cargo test --locked
+
+  package:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            glide-mac/target
+          key: package-${{ hashFiles('glide-mac/Cargo.lock') }}
+      - run: sh build.sh universal
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Glide-for-Mac
+          path: glide-mac/dist/Glide.dmg
+
+  # the finished download, on each macOS it is for
+  run:
+    needs: package
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Glide-for-Mac
+          path: glide-mac/dist
+      - run: |
+          hdiutil attach -quiet -nobrowse -mountpoint dist/disk dist/Glide.dmg
+          cp -R dist/disk/Glide.app dist/
+          hdiutil detach -quiet dist/disk
+          sh test/on-a-mac.sh
