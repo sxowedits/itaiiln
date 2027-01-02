@@ -1,0 +1,24 @@
+# Puts one finished build of Glide for Mac on the Releases page. To publish another one, change the number of the run.
+name: Release Glide for Mac
+
+on:
+  push:
+    paths: [.github/workflows/glide-mac-release.yml]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN: "53260197242"
+      COMMIT: 7ef740a93965264fb62063cb411e9af182a776d8
+    steps:
+      - run: gh run download "$RUN" -n Glide-for-Mac
+      - run: |
+          gh release create "glide-mac-1.3.5-$RUN" Glide.dmg --prerelease --target "$COMMIT" --title "Glide for Mac 1.3.5 (preview)" \
+            --notes "Unofficial macOS port of fr4gout/glide, MIT licence. Needs macOS 13 or newer. Not signed by an Apple developer: the first time, allow it in System Settings, Privacy & Security, Open Anyway."
