@@ -114,7 +114,9 @@ impl Cursors {
             let sel = Sel::register(name);
             let there: bool = unsafe { msg_send![class, respondsToSelector: sel] };
             // SAFETY: every one of these takes nothing and gives a cursor
-            let cursor: Option<Retained<NSCursor>> = if there { unsafe { msg_send![class, performSelector: sel] } } else { None };
+            // macOS 15 has some of them by name only, and throws when they are asked for
+            let ask = || -> Option<Retained<NSCursor>> { unsafe { msg_send![class, performSelector: sel] } };
+            let cursor = if there { objc2::exception::catch(ask).ok().flatten() } else { None };
             Some((name.to_str().unwrap(), *shape, print(&*cursor?)?))
         });
         Cursors { known: known.collect(), seed: None, asked: -1.0, shape: Some(ARROW) }

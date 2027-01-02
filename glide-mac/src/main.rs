@@ -20,6 +20,12 @@ use objc2_app_kit::{NSApplication, NSApplicationActivationPolicy};
 use objc2_foundation::{NSActivityOptions, NSProcessInfo, ns_string};
 
 fn main() {
+    // end at once when something breaks, and macOS brings the normal cursor back
+    let report = std::panic::take_hook();
+    std::panic::set_hook(Box::new(move |what| {
+        report(what);
+        std::process::abort();
+    }));
     let mtm = MainThreadMarker::new().expect("main runs on the main thread");
     let flag = std::env::args().nth(1);
     let first_time = !settings::load();

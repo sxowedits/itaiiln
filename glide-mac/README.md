@@ -4,7 +4,7 @@ A liquid glass mouse cursor that glides. This is an unofficial macOS port of [fr
 
 ## Install
 
-You need macOS 13 or newer, on Apple silicon or Intel.
+You need macOS 13 or newer, on Apple silicon or Intel. It is tested on macOS 15 and 26, on Apple silicon.
 
 1. Open the newest green run of [Glide for Mac](../../../actions/workflows/glide-mac.yml), download **Glide-for-Mac** at the bottom of its page, and unzip it.
 2. Open `Glide.dmg` and drag Glide to Applications.
